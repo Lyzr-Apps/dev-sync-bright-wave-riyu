@@ -1,0 +1,60 @@
+{
+  "agent_name": "Follow-Up & Reminder Agent",
+  "agent_id": "69a27a1b8e6d0e51fd5cd367",
+  "description": "Schedules follow-up meetings on Google Calendar and sends reminder messages via Teams to action item assignees with their tasks and deadlines",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "scheduled_meetings": [
+        {
+          "title": "string",
+          "date": "string",
+          "time": "string",
+          "participants": [
+            "string"
+          ],
+          "calendar_event_id": "string"
+        }
+      ],
+      "reminders_sent": [
+        {
+          "assignee": "string",
+          "task": "string",
+          "deadline": "string",
+          "message_sent": "boolean",
+          "channel": "string"
+        }
+      ],
+      "total_meetings_scheduled": "number",
+      "total_reminders_sent": "number"
+    }
+  },
+  "example_response": {
+    "result": {
+      "scheduled_meetings": [
+        {
+          "title": "sample string",
+          "date": "sample string",
+          "time": "sample string",
+          "participants": [
+            "sample string"
+          ],
+          "calendar_event_id": "sample string"
+        }
+      ],
+      "reminders_sent": [
+        {
+          "assignee": "sample string",
+          "task": "sample string",
+          "deadline": "sample string",
+          "message_sent": false,
+          "channel": "sample string"
+        }
+      ],
+      "total_meetings_scheduled": 0,
+      "total_reminders_sent": 0
+    }
+  }
+}

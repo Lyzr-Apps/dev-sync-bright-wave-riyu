@@ -1,0 +1,130 @@
+{
+  "agent_name": "Meeting Intelligence Manager",
+  "agent_id": "69a27a0800b22915dd81e141",
+  "description": "Coordinates sub-agents to process meeting transcript and aggregates results into a unified meeting report",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "summary": {
+        "decisions": [
+          {
+            "decision": "string",
+            "made_by": "string"
+          }
+        ],
+        "discussion_points": [
+          {
+            "topic": "string",
+            "details": "string"
+          }
+        ],
+        "blockers": [
+          {
+            "blocker": "string",
+            "raised_by": "string",
+            "severity": "string"
+          }
+        ],
+        "key_outcomes": [
+          {
+            "outcome": "string",
+            "impact": "string"
+          }
+        ],
+        "overall_summary": "string"
+      },
+      "action_items": {
+        "action_items": [
+          {
+            "task": "string",
+            "assignee": "string",
+            "deadline": "string",
+            "priority": "string",
+            "status": "string",
+            "context": "string"
+          }
+        ],
+        "total_items": "number"
+      },
+      "attendance": {
+        "participants": [
+          {
+            "name": "string",
+            "speaking_time_minutes": "number",
+            "speaking_time_percentage": "number",
+            "engagement_score": "number",
+            "attended": "boolean",
+            "join_time": "string",
+            "leave_time": "string"
+          }
+        ],
+        "total_participants": "number",
+        "meeting_duration_minutes": "number",
+        "average_engagement": "number"
+      }
+    }
+  },
+  "example_response": {
+    "result": {
+      "summary": {
+        "decisions": [
+          {
+            "decision": "sample string",
+            "made_by": "sample string"
+          }
+        ],
+        "discussion_points": [
+          {
+            "topic": "sample string",
+            "details": "sample string"
+          }
+        ],
+        "blockers": [
+          {
+            "blocker": "sample string",
+            "raised_by": "sample string",
+            "severity": "sample string"
+          }
+        ],
+        "key_outcomes": [
+          {
+            "outcome": "sample string",
+            "impact": "sample string"
+          }
+        ],
+        "overall_summary": "sample string"
+      },
+      "action_items": {
+        "action_items": [
+          {
+            "task": "sample string",
+            "assignee": "sample string",
+            "deadline": "sample string",
+            "priority": "sample string",
+            "status": "sample string",
+            "context": "sample string"
+          }
+        ],
+        "total_items": 0
+      },
+      "attendance": {
+        "participants": [
+          {
+            "name": "sample string",
+            "speaking_time_minutes": 0,
+            "speaking_time_percentage": 0,
+            "engagement_score": 0,
+            "attended": false,
+            "join_time": "sample string",
+            "leave_time": "sample string"
+          }
+        ],
+        "total_participants": 0,
+        "meeting_duration_minutes": 0,
+        "average_engagement": 0
+      }
+    }
+  }
+}

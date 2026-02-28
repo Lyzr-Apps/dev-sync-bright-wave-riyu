@@ -1,0 +1,112 @@
+{
+  "workflow": {
+    "name": "DevSync - Meeting Assistant for Developers",
+    "description": "A hybrid manager-subagent and independent agent workflow that processes meeting transcripts to generate summaries, extract action items, analyze attendance, and coordinate follow-ups.",
+    "pattern": "manager-subagent-hybrid",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Meeting Transcript",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Meeting Intelligence Manager",
+        "nodeCategory": "agent",
+        "agent_id": "69a27a0800b22915dd81e141",
+        "agent_name": "Meeting Intelligence Manager",
+        "description": "Coordinates sub-agents to process meeting transcript and aggregates results into a unified meeting report",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "is_manager": true,
+        "managed_agents": [
+          "69a279e3fc94455e7546bdd0",
+          "69a279e399680de146f8c1af",
+          "69a279f3e558069e826f03f6"
+        ]
+      },
+      {
+        "id": "summary_agent",
+        "type": "Agent",
+        "label": "Summary Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a279e3fc94455e7546bdd0",
+        "agent_name": "Summary Agent",
+        "description": "Generates structured meeting summary including decisions made, topics discussed, blockers raised, and key outcomes",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.4,
+        "top_p": 0.95,
+        "is_subagent": true,
+        "parent_agent": "69a27a0800b22915dd81e141"
+      },
+      {
+        "id": "action_item_agent",
+        "type": "Agent",
+        "label": "Action Item Extractor",
+        "nodeCategory": "agent",
+        "agent_id": "69a279e399680de146f8c1af",
+        "agent_name": "Action Item Extractor",
+        "description": "Extracts action items with assignees and deadlines from meeting transcripts",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "is_subagent": true,
+        "parent_agent": "69a27a0800b22915dd81e141"
+      },
+      {
+        "id": "attendance_agent",
+        "type": "Agent",
+        "label": "Attendance Analyzer",
+        "nodeCategory": "agent",
+        "agent_id": "69a279f3e558069e826f03f6",
+        "agent_name": "Attendance Analyzer",
+        "description": "Analyzes meeting attendance, speaking time, and engagement metrics",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.1,
+        "top_p": 1,
+        "is_subagent": true,
+        "parent_agent": "69a27a0800b22915dd81e141",
+        "tools": ["microsoft_teams"]
+      },
+      {
+        "id": "followup_agent",
+        "type": "Agent",
+        "label": "Follow-Up & Reminder Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a27a1b8e6d0e51fd5cd367",
+        "agent_name": "Follow-Up & Reminder Agent",
+        "description": "Schedules follow-up meetings on Google Calendar and sends reminder messages via Teams",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "is_independent": true,
+        "tools": ["googlecalendar", "microsoft_teams"]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Meeting Report",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "summary_agent" },
+      { "source": "manager_agent", "target": "action_item_agent" },
+      { "source": "manager_agent", "target": "attendance_agent" },
+      { "source": "manager_agent", "target": "followup_agent" },
+      { "source": "summary_agent", "target": "output_node" },
+      { "source": "action_item_agent", "target": "output_node" },
+      { "source": "attendance_agent", "target": "output_node" },
+      { "source": "followup_agent", "target": "output_node" }
+    ]
+  }
+}

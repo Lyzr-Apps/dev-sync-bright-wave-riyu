@@ -1,0 +1,92 @@
+{
+  "app_name": "DevSync - Meeting Assistant for Developers",
+  "created_at": "2026-02-28",
+  "status": "agents_created",
+  "agents": {
+    "summary_agent": {
+      "agent_id": "69a279e3fc94455e7546bdd0",
+      "name": "Summary Agent",
+      "type": "sub-agent",
+      "parent": "69a27a0800b22915dd81e141",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "tools": [],
+      "response_schema": "response_schemas/summary_agent_response.json"
+    },
+    "action_item_agent": {
+      "agent_id": "69a279e399680de146f8c1af",
+      "name": "Action Item Extractor",
+      "type": "sub-agent",
+      "parent": "69a27a0800b22915dd81e141",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [],
+      "response_schema": "response_schemas/action_item_extractor_response.json"
+    },
+    "attendance_agent": {
+      "agent_id": "69a279f3e558069e826f03f6",
+      "name": "Attendance Analyzer",
+      "type": "sub-agent",
+      "parent": "69a27a0800b22915dd81e141",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.1,
+      "top_p": 1,
+      "tools": ["microsoft_teams"],
+      "response_schema": "response_schemas/attendance_analyzer_response.json"
+    },
+    "manager_agent": {
+      "agent_id": "69a27a0800b22915dd81e141",
+      "name": "Meeting Intelligence Manager",
+      "type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [
+        "69a279e3fc94455e7546bdd0",
+        "69a279e399680de146f8c1af",
+        "69a279f3e558069e826f03f6"
+      ],
+      "response_schema": "response_schemas/meeting_intelligence_manager_response.json"
+    },
+    "followup_agent": {
+      "agent_id": "69a27a1b8e6d0e51fd5cd367",
+      "name": "Follow-Up & Reminder Agent",
+      "type": "independent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["googlecalendar", "microsoft_teams"],
+      "response_schema": "response_schemas/follow_up_reminder_agent_response.json"
+    }
+  },
+  "integrations": {
+    "microsoft_teams": {
+      "tool_source": "composio",
+      "used_by": ["attendance_agent", "followup_agent"],
+      "actions": [
+        "MICROSOFT_TEAMS_CHATS_GET_ALL_MESSAGES",
+        "MICROSOFT_TEAMS_TEAMS_LIST_CHANNELS",
+        "MICROSOFT_TEAMS_TEAMS_POST_CHANNEL_MESSAGE",
+        "MICROSOFT_TEAMS_TEAMS_POST_CHAT_MESSAGE"
+      ]
+    },
+    "googlecalendar": {
+      "tool_source": "composio",
+      "used_by": ["followup_agent"],
+      "actions": [
+        "GOOGLECALENDAR_LIST_CALENDARS",
+        "GOOGLECALENDAR_FIND_EVENT",
+        "GOOGLECALENDAR_CREATE_EVENT",
+        "GOOGLECALENDAR_LIST_EVENTS"
+      ]
+    }
+  }
+}
