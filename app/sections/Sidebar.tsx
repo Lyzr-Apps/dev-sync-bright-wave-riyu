@@ -27,7 +27,7 @@ export default function Sidebar({ currentView, onNavigate, pendingActionItems, m
           <div className="w-7 h-7 rounded-md bg-accent flex items-center justify-center">
             <FiCalendar className="w-4 h-4 text-accent-foreground" />
           </div>
-          <span className="font-semibold text-sm text-foreground tracking-tight">DevSync</span>
+          <span className="font-semibold text-sm text-foreground tracking-tight">IntelliMeet</span>
         </div>
       </div>
 

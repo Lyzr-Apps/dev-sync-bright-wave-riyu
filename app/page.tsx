@@ -378,7 +378,7 @@ export default function Page() {
 
           <div className="mt-auto px-6 py-2.5 border-t border-border bg-card">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] text-muted-foreground">Powered by DevSync AI</span>
+              <span className="text-[10px] text-muted-foreground">Powered by IntelliMeet AI</span>
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-1.5">
                   <span className={`w-1.5 h-1.5 rounded-full ${activeAgentId === MANAGER_AGENT_ID ? 'bg-accent animate-pulse' : 'bg-muted-foreground/30'}`} />

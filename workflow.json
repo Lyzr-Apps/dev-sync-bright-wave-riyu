@@ -1,6 +1,6 @@
 {
   "workflow": {
-    "name": "DevSync - Meeting Assistant for Developers",
+    "name": "IntelliMeet - Meeting Assistant for Developers",
     "description": "A hybrid manager-subagent and independent agent workflow that processes meeting transcripts to generate summaries, extract action items, analyze attendance, and coordinate follow-ups.",
     "pattern": "manager-subagent-hybrid",
     "nodes": [
